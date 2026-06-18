@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="refresh" content="2">
+    <style>
+        #pagina {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #14213d;
+            color: #f0ebe3;
+            padding: 32px 40px;
+            margin: 0;
+        }
+        #encabezado {
+            border-left: 4px solid #2ec4b6;
+            padding-left: 18px;
+            margin-bottom: 28px;
+        }
+        #titulo { color: #2ec4b6; margin: 0 0 4px 0; font-size: 28px; }
+        #nombre { color: #e5e5e5; font-size: 17px; margin: 0 0 10px 0; font-weight: 400; }
+        #descripcion {
+            color: #b9bcc5;
+            font-size: 14px;
+            max-width: 540px;
+            margin: 0;
+            line-height: 1.65;
+        }
+        #nav {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 28px;
+            border-bottom: 2px solid #1d2d50;
+        }
+        #nav-inicio {
+            padding: 10px 20px;
+            background-color: transparent;
+            color: #6c7a96;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        #nav-p1 {
+            padding: 10px 20px;
+            background-color: #1d2d50;
+            color: #2ec4b6;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            border-bottom: 2px solid #2ec4b6;
+        }
+        #nav-p2 {
+            padding: 10px 20px;
+            background-color: transparent;
+            color: #6c7a96;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        #nav-p3 {
+            padding: 10px 20px;
+            background-color: transparent;
+            color: #6c7a96;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        #valores {
+            margin-bottom: 22px;
+            font-size: 14px;
+            display: flex;
+            gap: 18px;
+        }
+        #val-x {
+            margin: 0;
+            background-color: #1d2d50;
+            padding: 8px 16px;
+            border-radius: 4px;
+            color: #2ec4b6;
+            font-weight: 600;
+        }
+        #val-y {
+            margin: 0;
+            background-color: #1d2d50;
+            padding: 8px 16px;
+            border-radius: 4px;
+            color: #2ec4b6;
+            font-weight: 600;
+        }
+        #tabla { border-collapse: collapse; }
+        {% for r in range(4) %}{% for c in range(4) %}
+        #c{{ r }}{{ c }} {
+            width: 82px;
+            height: 82px;
+            border: 3px solid #14213d;
+            text-align: center;
+            vertical-align: middle;
+            font-weight: 700;
+            font-size: 11px;
+            background-color: {% if r == fila and c == col %}#2ec4b6{% else %}#1d2d50{% endif %};
+            color: {% if r == fila and c == col %}#0e1b33{% else %}#4a5575{% endif %};
+            border-radius: 4px;
+        }
+        {% endfor %}{% endfor %}
+    </style>
+</head>
+<body id="pagina">
+    <div id="encabezado">
+        <h1 id="titulo">Visualización Matriz 4×4</h1>
+        <h2 id="nombre">David Zúñiga — Actividad 4.2</h2>
+        <p id="descripcion">
+            Los valores X e Y recibidos desde el sensor determinan la celda activa en la grilla 4×4.
+            El eje X controla la columna (negativo = izquierda, positivo = derecha)
+            y el eje Y controla la fila (positivo = arriba, negativo = abajo).
+            La celda activa se ilumina en verde esmeralda. La vista se actualiza cada 2 segundos.
+        </p>
+    </div>
+    <div id="nav">
+        <a id="nav-inicio" href="/">Inicio</a>
+        <a id="nav-p1" href="/page1">Matriz 4×4</a>
+        <a id="nav-p2" href="/page2">Brújula</a>
+        <a id="nav-p3" href="/page3">Barras</a>
+    </div>
+    <div id="valores">
+        <p id="val-x">X = {{ ejeX }}</p>
+        <p id="val-y">Y = {{ ejeY }}</p>
+    </div>
+    <table id="tabla">
+        {% for r in range(4) %}
+        <tr>
+            {% for c in range(4) %}
+            <td id="c{{ r }}{{ c }}">{{ r }},{{ c }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

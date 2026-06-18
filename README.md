@@ -1,0 +1,100 @@
+# Actividad 4.2 — Visualización de Datos X-Y con Flask
+
+**Alumno:** David Zúñiga  
+**Asignatura:** Desarrollo de Software para Hardware  
+**Evaluación:** Sumativa 4.2
+
+---
+
+## Descripción
+
+Aplicación web desarrollada con **Flask** y **Jinja2** que recibe datos X e Y desde una aplicación móvil (APK) a través de un socket TCP, y los visualiza en tiempo real en el navegador mediante tres vistas distintas accesibles desde una página de inicio.
+
+---
+
+## Tecnologías utilizadas
+
+- Python 3 + Flask
+- HTML + CSS (dentro de `<head>`, usando únicamente selectores `id`)
+- Jinja2
+- Socket TCP
+
+> No se utiliza JavaScript en ninguna vista.
+
+---
+
+## Estructura del proyecto
+
+```
+actividad_4.2/
+├── app.py
+├── README.md
+├── capturas/
+│   ├── archivos-base.png
+│   └── vista-base.png
+└── templates/
+    ├── index.html   → Página de inicio
+    ├── page1.html   → Vista Matriz 4×4
+    ├── page2.html   → Vista Brújula
+    └── page3.html   → Vista Barras
+```
+
+---
+
+## Vistas disponibles
+
+### `/` — Página de inicio
+Menú principal con tarjetas de acceso a cada una de las tres vistas de visualización.
+
+### `/page1` — Matriz 4×4
+Grilla de 16 celdas (4 filas × 4 columnas). El eje X determina la columna y el eje Y determina la fila. La celda activa se ilumina en verde esmeralda.
+
+### `/page2` — Brújula
+Vista 3×3 con puntos cardinales: N, S, E, O, NE, NO, SE, SO y Centro. Representa la dirección del movimiento del sensor. La celda activa se ilumina en azul cian.
+
+### `/page3` — Barras
+Dos barras segmentadas en 4 niveles: una horizontal para el eje X y una vertical para el eje Y. El segmento activo se ilumina en ámbar.
+
+Todas las vistas incluyen navegación hacia las demás páginas (pestañas integradas) y se actualizan automáticamente cada 2 segundos.
+
+---
+
+## Etapa 2 — Integración
+
+Las tres vistas (Matriz 4×4, Brújula y Barras) están integradas como pestañas navegables dentro del mismo proyecto: cada vista permite moverse a las otras dos sin pasar por la página de inicio. Todas comparten la misma estructura de datos (`ejeX`, `ejeY`) recibida desde el sensor, por lo que cualquier cambio en el sensor se refleja simultáneamente —aunque con representación distinta— en las tres pestañas.
+
+> Esta etapa corresponde a desarrollo y creatividad personal; no se integraron visualizaciones de otros repositorios de compañeros.
+
+---
+
+## Requisitos
+
+- Python 3 con Flask instalado
+- Red local compartida entre el computador y el dispositivo móvil
+- Aplicación APK para enviar datos X-Y (disponible con el docente)
+
+---
+
+## Ejecución
+
+```bash
+python3 app.py
+```
+
+Luego acceder en el navegador a:
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+## Capturas
+
+### Estructura de archivos
+
+![Estructura de los archivos](capturas/archivos-base.png)
+
+### Vista base en el navegador
+
+![Vista HTML](capturas/vista-base.png)

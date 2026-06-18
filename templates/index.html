@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        #pagina {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #14213d;
+            color: #f0ebe3;
+            padding: 48px;
+            margin: 0;
+            min-height: 100vh;
+        }
+        #encabezado {
+            border-left: 4px solid #fca311;
+            padding-left: 20px;
+            margin-bottom: 36px;
+        }
+        #titulo { color: #fca311; margin: 0 0 6px 0; font-size: 34px; letter-spacing: 0.5px; }
+        #nombre { color: #e5e5e5; font-size: 18px; margin: 0 0 14px 0; font-weight: 400; }
+        #descripcion {
+            color: #b9bcc5;
+            font-size: 15px;
+            max-width: 580px;
+            margin: 0;
+            line-height: 1.7;
+        }
+        #etiqueta-vistas {
+            color: #6c7a96;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        #contenedor {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        #card-1 {
+            background-color: #1d2d50;
+            border-top: 3px solid #2ec4b6;
+            border-radius: 6px;
+            padding: 26px 22px;
+            width: 210px;
+        }
+        #card-2 {
+            background-color: #1d2d50;
+            border-top: 3px solid #4cc9f0;
+            border-radius: 6px;
+            padding: 26px 22px;
+            width: 210px;
+        }
+        #card-3 {
+            background-color: #1d2d50;
+            border-top: 3px solid #fca311;
+            border-radius: 6px;
+            padding: 26px 22px;
+            width: 210px;
+        }
+        #titulo-card-1 { color: #2ec4b6; margin-top: 0; margin-bottom: 8px; font-size: 17px; }
+        #titulo-card-2 { color: #4cc9f0; margin-top: 0; margin-bottom: 8px; font-size: 17px; }
+        #titulo-card-3 { color: #fca311; margin-top: 0; margin-bottom: 8px; font-size: 17px; }
+        #desc-card-1 { color: #a3a9b8; font-size: 13px; margin-bottom: 22px; line-height: 1.55; }
+        #desc-card-2 { color: #a3a9b8; font-size: 13px; margin-bottom: 22px; line-height: 1.55; }
+        #desc-card-3 { color: #a3a9b8; font-size: 13px; margin-bottom: 22px; line-height: 1.55; }
+        #link-1 {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background-color: #2ec4b6;
+            color: #0e1b33;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        #link-2 {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background-color: #4cc9f0;
+            color: #0e1b33;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        #link-3 {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background-color: #fca311;
+            color: #0e1b33;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body id="pagina">
+    <div id="encabezado">
+        <h1 id="titulo">DataXY — Visualización de Datos</h1>
+        <h2 id="nombre">David Zúñiga — Actividad 4.2</h2>
+        <p id="descripcion">
+            Aplicación web que recibe datos X e Y desde un sensor móvil en tiempo real.
+            Elige una de las tres vistas disponibles para visualizar la posición del sensor.
+        </p>
+    </div>
+
+    <p id="etiqueta-vistas">Vistas disponibles</p>
+    <div id="contenedor">
+
+        <div id="card-1">
+            <h3 id="titulo-card-1">Matriz 4×4</h3>
+            <p id="desc-card-1">
+                Grilla de 16 celdas. La posición X-Y determina cuál celda se ilumina.
+            </p>
+            <a id="link-1" href="/page1">Abrir vista →</a>
+        </div>
+
+        <div id="card-2">
+            <h3 id="titulo-card-2">Brújula</h3>
+            <p id="desc-card-2">
+                Vista 3×3 con puntos cardinales. Indica la dirección del movimiento.
+            </p>
+            <a id="link-2" href="/page2">Abrir vista →</a>
+        </div>
+
+        <div id="card-3">
+            <h3 id="titulo-card-3">Barras</h3>
+            <p id="desc-card-3">
+                Indicadores de nivel para X e Y en barras segmentadas de 4 niveles.
+            </p>
+            <a id="link-3" href="/page3">Abrir vista →</a>
+        </div>
+
+    </div>
+</body>
+</html>
